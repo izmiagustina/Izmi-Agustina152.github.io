@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>izmi@nadila:~$ | Tugas 3 (Looker Studio &amp; Google Sheet) — Izmi Agustina Nadila</title>
+
+    <!-- Google Fonts: JetBrains Mono, Share Tech Mono & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-canvas: #f2f4f7;
+            --bg-surface: #ffffff;
+            --bg-subtle: #e7ebf0;
+            --bg-terminal: #232730;
+            --ink-primary: #11141a;
+            --ink-secondary: #475467;
+            --ink-muted: #667085;
+            --border-line: #cfd6e0;
+            --border-strong: #11141a;
+            --grid-line: rgba(17, 20, 26, 0.055);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Technical Blueprint Grid Overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header Light Techno-Industrial */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-line);
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 16px;
+        }
+
+        .logo {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.6px;
+        }
+
+        .logo-status {
+            width: 9px;
+            height: 9px;
+            background: var(--ink-primary);
+            display: inline-block;
+            animation: blink 1.4s steps(2, start) infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 7px 13px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            color: var(--ink-primary);
+            border-color: var(--border-line);
+            background: var(--bg-canvas);
+        }
+
+        nav a.active {
+            color: #ffffff;
+            background: var(--ink-primary);
+            border-color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        /* Main Container */
+        main {
+            padding: 46px 6% 72px;
+            max-width: 1220px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* HUD Telemetry Bar */
+        .hud-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 18px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            border-left: 4px solid var(--ink-primary);
+            font-size: 0.78rem;
+            color: var(--ink-secondary);
+            margin-bottom: 32px;
+            box-shadow: 0 4px 14px rgba(17, 20, 26, 0.04);
+        }
+
+        .hud-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .hud-tag strong {
+            color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        .sys-online {
+            color: var(--ink-primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: var(--bg-subtle);
+            padding: 3px 10px;
+            border: 1px solid var(--border-line);
+        }
+
+        .section-header {
+            text-align: left;
+            margin-bottom: 30px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed var(--border-line);
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--ink-muted);
+            margin-bottom: 8px;
+        }
+
+        .section-header h1,
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.85rem, 4vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            color: var(--ink-primary);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .section-header h1 span,
+        .section-header h2 span {
+            color: #475467;
+        }
+
+        .section-header p {
+            color: var(--ink-secondary);
+            font-size: 0.94rem;
+            max-width: 720px;
+        }
+
+        /* 1. BANNER GOOGLE FORM & GOOGLE SHEET (BUKA DI TAB BARU) */
+        .cta-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 38px;
+        }
+
+        .gform-cta-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            border-left: 5px solid var(--ink-primary);
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(17, 20, 26, 0.06);
+        }
+
+        .gform-cta-card::after {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 14px;
+            height: 14px;
+            border-color: var(--ink-primary);
+            border-style: solid;
+            border-width: 0 2px 2px 0;
+        }
+
+        .gform-cta-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            max-width: 680px;
+        }
+
+        .gform-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--ink-primary);
+            color: var(--ink-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .gform-cta-left h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .gform-cta-left p {
+            color: var(--ink-secondary);
+            font-size: 0.88rem;
+        }
+
+        .cta-newtab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 24px;
+            background: var(--ink-primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            border: 1px solid var(--ink-primary);
+            box-shadow: 0 8px 20px rgba(17, 20, 26, 0.16);
+            transition: all 0.22s ease;
+            flex-shrink: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-newtab-btn:hover {
+            background: #2b313d;
+            border-color: #2b313d;
+            transform: translateY(-2px);
+        }
+
+        .cta-newtab-btn.outline {
+            background: var(--bg-canvas);
+            color: var(--ink-primary);
+            box-shadow: none;
+        }
+
+        .cta-newtab-btn.outline:hover {
+            background: var(--ink-primary);
+            color: #ffffff;
+        }
+
+        /* 2. SECTION LOOKER STUDIO */
+        .looker-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            padding: 22px;
+            margin-bottom: 48px;
+            position: relative;
+            box-shadow: 0 14px 36px rgba(17, 20, 26, 0.07);
+        }
+
+        .looker-panel::before,
+        .looker-panel::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: var(--ink-primary);
+            border-style: solid;
+        }
+
+        .looker-panel::before {
+            top: -1px;
+            left: -1px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .looker-panel::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .panel-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed var(--border-line);
+            margin-bottom: 18px;
+        }
+
+        .panel-title-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .panel-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-primary);
+            flex-shrink: 0;
+        }
+
+        .panel-title-group h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            text-transform: uppercase;
+        }
+
+        .panel-title-group p {
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
+        }
+
+        .panel-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .status-pill {
+            padding: 6px 12px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: var(--bg-canvas);
+            border: 1px solid var(--ink-primary);
+            color: var(--ink-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-transform: uppercase;
+        }
+
+        .status-pill .dot {
+            width: 7px;
+            height: 7px;
+            background: var(--ink-primary);
+            animation: blink 1.5s steps(2, start) infinite;
+        }
+
+        .looker-frame-box {
+            position: relative;
+            width: 100%;
+            min-height: 680px;
+            overflow: hidden;
+            border: 1px solid var(--border-line);
+            background: #ffffff;
+        }
+
+        .iframe-loader {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: var(--bg-canvas);
+            color: var(--ink-secondary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            z-index: 1;
+            transition: opacity 0.35s ease;
+        }
+
+        .spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid var(--border-line);
+            border-top-color: var(--ink-primary);
+            border-radius: 50%;
+            animation: spin 0.85s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .looker-frame-box iframe {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 720px;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        .looker-note {
+            margin-top: 14px;
+            padding: 10px 14px;
+            background: var(--bg-canvas);
+            border: 1px dashed var(--border-line);
+            font-size: 0.8rem;
+            color: var(--ink-secondary);
+        }
+
+        /* 3. SECTION SAJIAN DATA GOOGLE SHEET */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 4px 12px rgba(17, 20, 26, 0.04);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--ink-primary);
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-primary);
+            flex-shrink: 0;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--ink-muted);
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+
+        .sheet-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            padding: 22px;
+            position: relative;
+            box-shadow: 0 14px 36px rgba(17, 20, 26, 0.07);
+        }
+
+        .sheet-panel::before,
+        .sheet-panel::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: var(--ink-primary);
+            border-style: solid;
+        }
+
+        .sheet-panel::before {
+            top: -1px;
+            left: -1px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .sheet-panel::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .panel-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed var(--border-line);
+            margin-bottom: 16px;
+        }
+
+        .tab-group {
+            display: inline-flex;
+            background: var(--bg-canvas);
+            padding: 4px;
+            border: 1px solid var(--border-line);
+            gap: 4px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--ink-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .tab-btn.active {
+            background: var(--ink-primary);
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            color: var(--ink-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            padding: 8px 12px 8px 34px;
+            outline: none;
+            width: 245px;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--ink-primary);
+            background: #ffffff;
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink-muted);
+            pointer-events: none;
+        }
+
+        .mini-btn {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            color: var(--ink-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+        }
+
+        .mini-btn:hover {
+            color: #ffffff;
+            border-color: var(--ink-primary);
+            background: var(--ink-primary);
+        }
+
+        .sync-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            border-left: 3px solid var(--ink-primary);
+            font-size: 0.8rem;
+            color: var(--ink-secondary);
+            margin-bottom: 18px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--ink-primary);
+            flex-shrink: 0;
+        }
+
+        .status-dot.local {
+            background: var(--ink-secondary);
+        }
+
+        /* Tabel Data */
+        .table-wrap {
+            overflow-x: auto;
+            max-height: 580px;
+            border: 1px solid var(--border-line);
+            background: var(--bg-surface);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--bg-terminal);
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: left;
+            padding: 13px 14px;
+            border-bottom: 2px solid var(--ink-primary);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 175px;
+            vertical-align: top;
+            line-height: 1.45;
+        }
+
+        thead th:first-child {
+            min-width: 60px;
+            text-align: center;
+        }
+
+        thead th.col-short {
+            min-width: 135px;
+        }
+
+        tbody td {
+            padding: 12px 14px;
+            font-size: 0.82rem;
+            color: var(--ink-secondary);
+            border-bottom: 1px solid var(--border-line);
+            border-right: 1px solid #eef1f5;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody td:first-child {
+            text-align: center;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-subtle);
+        }
+
+        .badge-no {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            color: var(--ink-primary);
+            font-weight: 700;
+            font-size: 0.78rem;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 3px 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            border: 1px solid var(--border-line);
+        }
+
+        /* Monochrome Techno-Industrial Pills */
+        .pill-ss { background: var(--ink-primary); color: #ffffff; border-color: var(--ink-primary); }
+        .pill-s  { background: #343b46; color: #ffffff; border-color: #343b46; }
+        .pill-n  { background: var(--bg-subtle); color: var(--ink-primary); border-color: #b8c2d0; }
+        .pill-ts { background: #ffffff; color: var(--ink-secondary); border-style: dashed; border-color: var(--ink-muted); }
+        .pill-sts { background: #ffffff; color: var(--ink-primary); border-width: 2px; border-color: var(--ink-primary); }
+        .pill-ya { background: var(--ink-primary); color: #ffffff; border-color: var(--ink-primary); }
+        .pill-tidak { background: #ffffff; color: var(--ink-secondary); border-style: dashed; border-color: var(--ink-muted); }
+        .pill-gender { background: var(--bg-canvas); color: var(--ink-primary); border-color: var(--border-line); }
+
+        /* Embed Sheet View */
+        .sheet-embed-wrap {
+            display: none;
+            overflow: hidden;
+            border: 1px solid var(--border-line);
+            background: var(--bg-canvas);
+            min-height: 540px;
+        }
+
+        .sheet-embed-wrap.active {
+            display: block;
+        }
+
+        .table-view.hidden {
+            display: none;
+        }
+
+        .sheet-embed-wrap iframe {
+            width: 100%;
+            height: 620px;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        .embed-empty-note {
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 32px;
+            gap: 10px;
+            color: var(--ink-secondary);
+        }
+
+        .embed-empty-note strong {
+            color: var(--ink-primary);
+            font-size: 1.04rem;
+        }
+
+        .embed-empty-note code {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            color: var(--ink-primary);
+            padding: 4px 12px;
+            font-size: 0.84rem;
+        }
+
+        /* Navigasi Bawah */
+        .bottom-actions {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 24px;
+            background: var(--bg-surface);
+            color: var(--ink-primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.86rem;
+            border: 1px solid var(--border-line);
+            transition: all 0.22s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            border-color: var(--ink-primary);
+            background: var(--bg-subtle);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--ink-primary);
+            color: #ffffff;
+            border-color: var(--ink-primary);
+            box-shadow: 0 8px 20px rgba(17, 20, 26, 0.16);
+        }
+
+        .btn-primary:hover {
+            background: #2b313d;
+            color: #ffffff;
+            border-color: #2b313d;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 22px 20px;
+            background: var(--bg-subtle);
+            border-top: 1px solid var(--border-line);
+            color: var(--ink-secondary);
+            font-size: 0.82rem;
+        }
+
+        footer span {
+            color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        /* Responsif Mobile */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 14px 5%;
+            }
+            nav a {
+                font-size: 0.76rem;
+                padding: 6px 10px;
+            }
+            main {
+                padding: 30px 4% 52px;
+            }
+            .hud-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .gform-cta-card {
+                padding: 20px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .looker-panel,
+            .sheet-panel {
+                padding: 14px;
+            }
+            .looker-frame-box {
+                min-height: 520px;
+            }
+            .looker-frame-box iframe {
+                height: 540px;
+            }
+            .search-box,
+            .search-box input {
+                width: 100%;
+            }
+            .toolbar-right {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="gsap-header">
+        <a href="index.html" class="logo">
+            <span class="logo-status"></span>
+            izmi@nadila:~$
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="tugas1.html">Tugas 1</a>
+            <a href="tugas2.html">Tugas 2</a>
+            <a href="tugas3.html" class="active">Tugas 3</a>
+            <a href="tugas4.html">Tugas 4</a>
+            <a href="tugasakhir.html">Tugas Akhir</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Telemetry HUD Bar -->
+        <div class="hud-bar gsap-title">
+            <div class="hud-tags">
+                <div class="hud-tag"><strong>MODULE:</strong> <span>./tugas3.sh</span></div>
+                <div class="hud-tag"><strong>TASK:</strong> <span>Looker Studio &amp; Google Sheet</span></div>
+                <div class="hud-tag"><strong>AUTHOR:</strong> <span>Izmi Agustina Nadila</span></div>
+            </div>
+            <div class="sys-online">[●] SURVEY.DATA.READY</div>
+        </div>
+
+        <div class="section-header gsap-title">
+            <div class="section-tag">&gt;_ TUGAS 3 // SURVEI TINGKAT KEPUASAN GOPAY</div>
+            <h1>LOOKER STUDIO &amp; <span>SAJIAN DATA GOOGLE SHEET</span></h1>
+            <p>Kuesioner tingkat kepuasan pengguna aplikasi GoPay beserta visualisasi Looker Studio dan rekapitulasi data Google Spreadsheet.</p>
+        </div>
+
+        <!-- ==================== 1. GOOGLE FORM & GOOGLE SHEET (BUKA DI TAB BARU) ==================== -->
+        <section class="cta-stack gsap-cta">
+            <div class="gform-cta-card">
+                <div class="gform-cta-left">
+                    <div class="gform-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <div>
+                        <h2>Kuesioner Tingkat Kepuasan GoPay (Google Form)</h2>
+                        <p>Klik tombol di samping untuk mengisi formulir survei kepuasan pengguna aplikasi GoPay di <strong>tab baru</strong> browser Anda.</p>
+                    </div>
+                </div>
+
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScxR9232EjbxBlUy8gFXvkhTlwC-cQXRZ2Mlts_lUKcBLFviA/viewform?usp=header"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="cta-newtab-btn">
+                    Isi Google Form (Tab Baru) ↗
+                </a>
+            </div>
+
+            <div class="gform-cta-card">
+                <div class="gform-cta-left">
+                    <div class="gform-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+                    </div>
+                    <div>
+                        <h2>Rekapitulasi Data Survei GoPay (Google Sheet)</h2>
+                        <p>Klik tombol di samping untuk membuka lembar jawaban responden Google Spreadsheet di <strong>tab baru</strong> atau lihat langsung pada tabel di bawah.</p>
+                    </div>
+                </div>
+
+                <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTnS-aDgwvOZ3bn1RTf2S0WXWZgjG8hCVbHd7QcTCz5bXl555lAwFhOpmXDN7aQrar4JHQGw2NubSKK/pubhtml"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="cta-newtab-btn outline">
+                    Buka Google Sheet (Tab Baru) ↗
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== 2. VISUALISASI DATA LOOKER STUDIO ==================== -->
+        <section class="looker-panel gsap-looker">
+            <div class="panel-header-bar">
+                <div class="panel-title-group">
+                    <div class="panel-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                    <div>
+                        <h2>Visualisasi Data Looker Studio</h2>
+                        <p>Dashboard interaktif analisis tingkat kepuasan pengguna aplikasi GoPay.</p>
+                    </div>
+                </div>
+
+                <div class="panel-header-actions">
+                    <span class="status-pill"><span class="dot"></span> Terhubung • Looker Studio</span>
+                    <button type="button" class="mini-btn" onclick="reloadLooker()">↻ Muat Ulang</button>
+                    <a href="https://lookerstudio.google.com/reporting/defb838e-e5e0-418e-a9a7-9699cbd1adf6/page/page_12345"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="mini-btn">
+                        Buka Fullscreen ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="looker-frame-box">
+                <div id="lookerLoader" class="iframe-loader">
+                    <div class="spinner"></div>
+                    <span>Memuat Dashboard Looker Studio…</span>
+                </div>
+
+                <!-- Looker Studio Embed -->
+                <iframe
+                    id="lookerIframe"
+                    src="https://lookerstudio.google.com/embed/reporting/defb838e-e5e0-418e-a9a7-9699cbd1adf6/page/page_12345"
+                    allowfullscreen
+                    sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                    onload="hideLookerLoader()"
+                    title="Visualisasi Data Looker Studio Survei GoPay - Izmi Agustina Nadila">
+                </iframe>
+            </div>
+
+            <div class="looker-note">
+                <span>[INFO] Jika grafik belum tampil di kotak di atas, pastikan di Looker Studio menu <strong>File → Sematkan laporan (Embed report)</strong> sudah diaktifkan &amp; akses berbagi disetel ke publik.</span>
+            </div>
+        </section>
+
+        <!-- ==================== 3. SAJIAN DATA GOOGLE SHEET ==================== -->
+        <section id="data-sheet">
+            <div class="section-header" style="margin-bottom: 24px;">
+                <span class="section-tag">&gt;_ DATA TINGKAT KEPUASAN GOPAY</span>
+                <h2>SAJIAN DATA <span>GOOGLE SHEET</span></h2>
+                <p>Rekapitulasi jawaban responden survei kepuasan aplikasi GoPay (sinkronisasi live dengan Google Spreadsheet).</p>
+            </div>
+
+            <!-- KARTU STATISTIK -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-label">Total Responden</span>
+                        <span id="statTotal" class="stat-value">0</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-label">Pengguna GoPay (Ya)</span>
+                        <span id="statGopayYa" class="stat-value">0</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-label">Laki-laki / Perempuan</span>
+                        <span id="statGender" class="stat-value">0 / 0</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-label">Jumlah Pertanyaan</span>
+                        <span id="statPertanyaan" class="stat-value">0 Item</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL TABEL & EMBED SHEET -->
+            <div class="sheet-panel">
+                <div class="panel-toolbar">
+                    <div class="tab-group">
+                        <button id="tabTableBtn" type="button" class="tab-btn active" onclick="switchView('table', this)">[01] Tabel Data</button>
+                        <button id="tabEmbedBtn" type="button" class="tab-btn" onclick="switchView('embed', this)">[02] Tampilan Google Sheet</button>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <div class="search-box">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="searchInput" placeholder="Cari nama, email, gender..." oninput="filterTable()">
+                        </div>
+                        <button type="button" class="mini-btn" onclick="loadSheetData()">↻ Segarkan Data</button>
+                        <a id="openSheetBtn"
+                           href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTnS-aDgwvOZ3bn1RTf2S0WXWZgjG8hCVbHd7QcTCz5bXl555lAwFhOpmXDN7aQrar4JHQGw2NubSKK/pubhtml"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="mini-btn">
+                            Buka Sheet ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sync-banner">
+                    <span id="syncDot" class="status-dot local"></span>
+                    <span id="syncText">Menghubungkan ke Google Spreadsheet Survei GoPay…</span>
+                </div>
+
+                <!-- VIEW 1: TABEL INTERAKTIF -->
+                <div id="tableView" class="table-view">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr id="tableHeadRow"></tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <tr>
+                                    <td style="text-align:center; padding:32px; color:#667085;">Memuat data survei GoPay dari Google Spreadsheet…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: EMBED GOOGLE SPREADSHEET ASLI -->
+                <div id="embedView" class="sheet-embed-wrap">
+                    <div id="embedPlaceholder" class="embed-empty-note" style="display:none;">
+                        <strong>Link Google Spreadsheet Belum Dimasukkan</strong>
+                        <span>Buka file <code>tugas3.html</code> lalu tempel link Google Spreadsheet kamu pada variabel <code>GOOGLE_SHEET_URL</code>.</span>
+                    </div>
+                    <iframe id="sheetIframe"
+                            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTnS-aDgwvOZ3bn1RTf2S0WXWZgjG8hCVbHd7QcTCz5bXl555lAwFhOpmXDN7aQrar4JHQGw2NubSKK/pubhtml?widget=true&headers=false"
+                            style="display:block;"
+                            title="Embed Google Spreadsheet Survei GoPay Tugas 3">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-actions">
+            <a href="tugas2.html" class="btn">← Kembali ke Tugas 2</a>
+            <a href="index.html" class="btn">Home</a>
+            <a href="tugas4.html" class="btn btn-primary">Lanjut ke Tugas 4 →</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <span>izmi@nadila</span> — Izmi Agustina Nadila | Banjarbaru, Kalimantan Selatan.</p>
+    </footer>
+
+    <!-- GSAP CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script>
+        // =========================================================================
+        // 1. LINK LOOKER STUDIO:
+        // =========================================================================
+        const LOOKER_STUDIO_URL = "https://lookerstudio.google.com/reporting/defb838e-e5e0-418e-a9a7-9699cbd1adf6/page/page_12345";
+
+        // =========================================================================
+        // 2. LINK GOOGLE SPREADSHEET (SURVEI GOPAY):
+        // =========================================================================
+        const GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTnS-aDgwvOZ3bn1RTf2S0WXWZgjG8hCVbHd7QcTCz5bXl555lAwFhOpmXDN7aQrar4JHQGw2NubSKK/pubhtml";
+
+        function hideLookerLoader() {
+            const loader = document.getElementById("lookerLoader");
+            if (loader) {
+                loader.style.opacity = "0";
+                setTimeout(() => { loader.style.display = "none"; }, 350);
+            }
+        }
+
+        function reloadLooker() {
+            const loader = document.getElementById("lookerLoader");
+            const iframe = document.getElementById("lookerIframe");
+            if (loader) {
+                loader.style.display = "flex";
+                loader.style.opacity = "1";
+            }
+            if (iframe) {
+                iframe.src = iframe.src;
+            }
+        }
+
+        function initLookerStudio() {
+            const rawUrl = (LOOKER_STUDIO_URL || "").trim().replace("google.com:/", "google.com/");
+            if (!rawUrl) return;
+            const embedUrl = rawUrl.replace(
+                /https?:\/\/(datastudio|lookerstudio)\.google\.com\/(embed\/)?reporting\//i,
+                "https://lookerstudio.google.com/embed/reporting/"
+            );
+            document.getElementById("lookerIframe").src = embedUrl;
+        }
+
+        function parseSheetUrls(url) {
+            if (!url || !url.trim()) return null;
+            const cleanUrl = url.trim();
+
+            const pubMatch = cleanUrl.match(/\/spreadsheets\/d\/e\/([^/]+)/);
+            if (pubMatch) {
+                const pubId = pubMatch[1];
+                return {
+                    csvUrl: `https://docs.google.com/spreadsheets/d/e/${pubId}/pub?output=csv`,
+                    embedUrl: `https://docs.google.com/spreadsheets/d/e/${pubId}/pubhtml?widget=true&headers=false`,
+                    openUrl: cleanUrl
+                };
+            }
+
+            const idMatch = cleanUrl.match(/\/spreadsheets\/d\/([^/]+)/);
+            if (idMatch) {
+                const sheetId = idMatch[1];
+                return {
+                    csvUrl: `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv`,
+                    embedUrl: `https://docs.google.com/spreadsheets/d/${sheetId}/preview`,
+                    openUrl: cleanUrl
+                };
+            }
+            return null;
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let currentRow = [];
+            let currentVal = "";
+            let inQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const nextChar = text[i + 1];
+
+                if (inQuotes) {
+                    if (char === '"' && nextChar === '"') {
+                        currentVal += '"';
+                        i++;
+                    } else if (char === '"') {
+                        inQuotes = false;
+                    } else {
+                        currentVal += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ",") {
+                        currentRow.push(currentVal.trim());
+                        currentVal = "";
+                    } else if (char === "\r" && nextChar === "\n") {
+                        currentRow.push(currentVal.trim());
+                        if (currentRow.some(c => c !== "")) rows.push(currentRow);
+                        currentRow = [];
+                        currentVal = "";
+                        i++;
+                    } else if (char === "\n" || char === "\r") {
+                        currentRow.push(currentVal.trim());
+                        if (currentRow.some(c => c !== "")) rows.push(currentRow);
+                        currentRow = [];
+                        currentVal = "";
+                    } else {
+                        currentVal += char;
+                    }
+                }
+            }
+            if (currentVal !== "" || currentRow.length > 0) {
+                currentRow.push(currentVal.trim());
+                if (currentRow.some(c => c !== "")) rows.push(currentRow);
+            }
+            return rows;
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        let allHeaders = [];
+        let allRows = [];
+        let colMap = { name: 2, gender: 3, gopay: 4, qStart: 5 };
+
+        function detectColumns(headers) {
+            const findIdx = (regex, fallback) => {
+                const idx = headers.findIndex(h => regex.test(h));
+                return idx !== -1 ? idx : fallback;
+            };
+
+            const nameIdx = findIdx(/nama/i, 2);
+            const genderIdx = findIdx(/jenis\s*kelamin|gender/i, 3);
+            const gopayIdx = findIdx(/apakah\s*(anda\s*)?(menggunakan|pengguna)|gopay/i, 4);
+            const qStart = Math.max(nameIdx, genderIdx, gopayIdx) + 1;
+
+            colMap = {
+                name: nameIdx,
+                gender: genderIdx,
+                gopay: gopayIdx,
+                qStart: Math.min(headers.length, Math.max(qStart, 1))
+            };
+        }
+
+        function formatHeaderLabel(header, index) {
+            if (index < colMap.qStart) return escapeHTML(header);
+            const qNum = index - colMap.qStart + 1;
+            const shortText = header.length > 52 ? header.slice(0, 52) + "…" : header;
+            return `<span title="${escapeHTML(header)}">P${qNum}. ${escapeHTML(shortText)}</span>`;
+        }
+
+        function formatAnswerCell(val, colIndex) {
+            const clean = (val || "-").trim();
+            if (colIndex === colMap.name) return `<strong style="color:#11141a;">${escapeHTML(clean)}</strong>`;
+            if (colIndex === colMap.gender) return `<span class="pill pill-gender">${escapeHTML(clean)}</span>`;
+            if (colIndex === colMap.gopay) {
+                const lower = clean.toLowerCase();
+                if (lower === "ya" || lower === "tidak") {
+                    const cls = lower === "ya" ? "pill-ya" : "pill-tidak";
+                    return `<span class="pill ${cls}">${escapeHTML(clean)}</span>`;
+                }
+            }
+            if (colIndex >= colMap.qStart) {
+                const upper = clean.toUpperCase();
+                if (upper.includes("(STS") || upper === "SANGAT TIDAK SETUJU" || upper === "STS") {
+                    return `<span class="pill pill-sts">${escapeHTML(clean)}</span>`;
+                }
+                if (upper.includes("(TS") || upper === "TIDAK SETUJU" || upper === "TS") {
+                    return `<span class="pill pill-ts">${escapeHTML(clean)}</span>`;
+                }
+                if (upper.includes("(SS") || upper === "SANGAT SETUJU" || upper === "SS") {
+                    return `<span class="pill pill-ss">${escapeHTML(clean)}</span>`;
+                }
+                if (upper.includes("(S)") || upper === "SETUJU" || upper === "S") {
+                    return `<span class="pill pill-s">${escapeHTML(clean)}</span>`;
+                }
+                if (upper.includes("(N") || upper === "NETRAL" || upper === "N") {
+                    return `<span class="pill pill-n">${escapeHTML(clean)}</span>`;
+                }
+            }
+            return escapeHTML(clean);
+        }
+
+        function renderTable(rowsToRender) {
+            const headRow = document.getElementById("tableHeadRow");
+            const tbody = document.getElementById("tableBody");
+
+            headRow.innerHTML = `<th>No</th>` + allHeaders.map((h, i) => {
+                const shortCls = i < colMap.qStart ? 'class="col-short"' : "";
+                return `<th ${shortCls}>${formatHeaderLabel(h, i)}</th>`;
+            }).join("");
+
+            if (rowsToRender.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${allHeaders.length + 1}" style="text-align:center; padding:32px; color:#667085;">Data tidak ditemukan.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rowsToRender.map((row, rIdx) => {
+                const cells = allHeaders.map((_, cIdx) => `<td>${formatAnswerCell(row[cIdx], cIdx)}</td>`).join("");
+                return `<tr><td><span class="badge-no">${rIdx + 1}</span></td>${cells}</tr>`;
+            }).join("");
+        }
+
+        function updateStats(rows) {
+            document.getElementById("statTotal").textContent = rows.length;
+
+            const gopayYa = rows.filter(r => (r[colMap.gopay] || "").trim().toLowerCase() === "ya").length;
+            document.getElementById("statGopayYa").textContent = `${gopayYa} / ${rows.length}`;
+
+            const laki = rows.filter(r => (r[colMap.gender] || "").toUpperCase().includes("LAKI")).length;
+            const perempuan = rows.filter(r => (r[colMap.gender] || "").toUpperCase().includes("PEREMPUAN")).length;
+            document.getElementById("statGender").textContent = `${laki} / ${perempuan}`;
+
+            const jumlahPertanyaan = Math.max(0, allHeaders.length - colMap.qStart);
+            document.getElementById("statPertanyaan").textContent = `${jumlahPertanyaan} Item`;
+        }
+
+        function filterTable() {
+            const q = document.getElementById("searchInput").value.toLowerCase().trim();
+            if (!q) {
+                renderTable(allRows);
+                return;
+            }
+            const filtered = allRows.filter(row => row.some(cell => cell.toLowerCase().includes(q)));
+            renderTable(filtered);
+        }
+
+        function applyCSV(csvText) {
+            const parsed = parseCSV(csvText);
+            if (parsed.length === 0) return;
+            allHeaders = parsed[0];
+            allRows = parsed.slice(1);
+            detectColumns(allHeaders);
+            updateStats(allRows);
+            filterTable();
+        }
+
+        async function loadSheetData() {
+            const urls = parseSheetUrls(GOOGLE_SHEET_URL);
+            const dot = document.getElementById("syncDot");
+            const syncText = document.getElementById("syncText");
+            const openBtn = document.getElementById("openSheetBtn");
+            const iframe = document.getElementById("sheetIframe");
+            const embedNote = document.getElementById("embedPlaceholder");
+            const tbody = document.getElementById("tableBody");
+
+            if (!urls) {
+                dot.className = "status-dot local";
+                syncText.textContent = "Link Google Spreadsheet belum diisi.";
+                tbody.innerHTML = `<tr><td style="text-align:center; padding:32px; color:#667085;">Masukkan link Google Spreadsheet survei GoPay pada variabel GOOGLE_SHEET_URL.</td></tr>`;
+                return;
+            }
+
+            openBtn.href = urls.openUrl;
+            openBtn.style.display = "inline-flex";
+            iframe.src = urls.embedUrl;
+            iframe.style.display = "block";
+            embedNote.style.display = "none";
+
+            syncText.textContent = "Menghubungkan ke Google Spreadsheet Survei GoPay…";
+            try {
+                const res = await fetch(urls.csvUrl);
+                if (!res.ok) throw new Error("Gagal mengambil CSV");
+                const text = await res.text();
+                if (!text || text.trim().startsWith("<!DOCTYPE")) throw new Error("Spreadsheet belum publik");
+
+                dot.className = "status-dot";
+                syncText.textContent = "Terhubung Live dengan Google Spreadsheet — Data survei GoPay otomatis terbarui.";
+                applyCSV(text);
+            } catch (err) {
+                dot.className = "status-dot";
+                syncText.textContent = "Menampilkan Google Spreadsheet secara langsung (mode embed).";
+                switchView("embed", document.getElementById("tabEmbedBtn"));
+            }
+        }
+
+        function switchView(mode, btn) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+
+            const tableView = document.getElementById("tableView");
+            const embedView = document.getElementById("embedView");
+
+            if (mode === "embed") {
+                tableView.classList.add("hidden");
+                embedView.classList.add("active");
+            } else {
+                tableView.classList.remove("hidden");
+                embedView.classList.remove("active");
+            }
+        }
+
+        initLookerStudio();
+        loadSheetData();
+
+        if (typeof gsap !== "undefined") {
+            const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+            tl.from(".gsap-header", { y: -40, opacity: 0, duration: 0.65 })
+              .from(".gsap-title", { y: 20, opacity: 0, duration: 0.65, stagger: 0.08 }, "-=0.35")
+              .from(".gsap-cta", { y: 20, opacity: 0, duration: 0.65 }, "-=0.35")
+              .from(".gsap-looker", { y: 22, opacity: 0, duration: 0.7 }, "-=0.35");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>izmi@nadila:~$ | Home — Izmi Agustina Nadila</title>
+
+    <!-- Google Fonts: JetBrains Mono, Share Tech Mono & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-canvas: #f2f4f7;
+            --bg-surface: #ffffff;
+            --bg-subtle: #e7ebf0;
+            --bg-terminal: #232730;
+            --ink-primary: #11141a;
+            --ink-secondary: #475467;
+            --ink-muted: #667085;
+            --border-line: #cfd6e0;
+            --border-strong: #11141a;
+            --grid-line: rgba(17, 20, 26, 0.055);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Technical Blueprint Grid Overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header Light Techno-Industrial */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-line);
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 16px;
+        }
+
+        .logo {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.6px;
+        }
+
+        .logo-status {
+            width: 9px;
+            height: 9px;
+            background: var(--ink-primary);
+            display: inline-block;
+            animation: blink 1.4s steps(2, start) infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 7px 13px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            color: var(--ink-primary);
+            border-color: var(--border-line);
+            background: var(--bg-canvas);
+        }
+
+        nav a.active {
+            color: #ffffff;
+            background: var(--ink-primary);
+            border-color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        /* Main Hero Section */
+        .hero {
+            position: relative;
+            flex: 1;
+            padding: 54px 6% 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.9), transparent 50%),
+                radial-gradient(circle at 85% 85%, rgba(226, 232, 240, 0.7), transparent 50%);
+        }
+
+        .container {
+            max-width: 1120px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* Top Industrial Telemetry Bar */
+        .hud-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 18px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            border-left: 4px solid var(--ink-primary);
+            font-size: 0.78rem;
+            color: var(--ink-secondary);
+            box-shadow: 0 4px 14px rgba(17, 20, 26, 0.04);
+        }
+
+        .hud-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .hud-tag strong {
+            color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        .hud-tag span {
+            color: var(--ink-secondary);
+        }
+
+        .sys-online {
+            color: var(--ink-primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: var(--bg-subtle);
+            padding: 3px 10px;
+            border: 1px solid var(--border-line);
+        }
+
+        /* Two-Column Hero Grid */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 26px;
+            align-items: stretch;
+        }
+
+        /* Left Intro Panel */
+        .intro-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            padding: 34px 30px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 12px 30px rgba(17, 20, 26, 0.06);
+        }
+
+        /* Corner Industrial Brackets */
+        .intro-panel::before,
+        .intro-panel::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: var(--ink-primary);
+            border-style: solid;
+        }
+
+        .intro-panel::before {
+            top: -1px;
+            left: -1px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .intro-panel::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ink-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            color: var(--ink-primary);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero-title .highlight {
+            color: #475467;
+            display: block;
+        }
+
+        .role-badge {
+            display: inline-block;
+            background: var(--bg-canvas);
+            border: 1px solid var(--ink-primary);
+            color: var(--ink-primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            letter-spacing: 1.8px;
+            margin-bottom: 22px;
+        }
+
+        .about-box {
+            border-top: 1px dashed var(--border-line);
+            padding-top: 18px;
+            margin-top: 8px;
+        }
+
+        .about-label {
+            font-size: 0.78rem;
+            color: var(--ink-primary);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .about-box p {
+            font-size: 0.92rem;
+            color: var(--ink-secondary);
+            line-height: 1.75;
+        }
+
+        /* Right Terminal Window (Soft Slate Contrast) */
+        .terminal-window {
+            background: var(--bg-terminal);
+            border: 1px solid var(--ink-primary);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 14px 34px rgba(17, 20, 26, 0.14);
+        }
+
+        .terminal-header {
+            background: #2f3542;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+
+        .term-dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .term-dot {
+            width: 10px;
+            height: 10px;
+            display: inline-block;
+        }
+
+        .dot-1 { background: #ffffff; }
+        .dot-2 { background: #94a3b8; }
+        .dot-3 { background: #64748b; }
+
+        .term-title {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .terminal-body {
+            padding: 22px 20px;
+            font-size: 0.88rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: #f1f5f9;
+        }
+
+        .cmd-line {
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .prompt {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .prompt-path {
+            color: #94a3b8;
+        }
+
+        .term-output {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-left: 10px;
+            border-left: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .term-output li {
+            color: #e2e8f0;
+        }
+
+        .term-key {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .term-done {
+            margin-top: 8px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 9px;
+            height: 16px;
+            background: #ffffff;
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: cursorBlink 0.9s steps(2, start) infinite;
+        }
+
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .terminal-footer-meta {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.18);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            color: #94a3b8;
+        }
+
+        /* Command Navigation / Action Modules */
+        .modules-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modules-label {
+            font-size: 0.78rem;
+            color: var(--ink-secondary);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .modules-label span {
+            color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .btn {
+            position: relative;
+            padding: 14px 18px;
+            background: var(--bg-surface);
+            color: var(--ink-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: all 0.22s ease;
+            box-shadow: 0 2px 8px rgba(17, 20, 26, 0.03);
+        }
+
+        .btn-prefix {
+            color: var(--ink-muted);
+            margin-right: 6px;
+            font-weight: 700;
+        }
+
+        .btn::after {
+            content: "[EXEC]";
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            letter-spacing: 0.5px;
+            transition: color 0.22s ease;
+        }
+
+        .btn:hover {
+            border-color: var(--ink-primary);
+            background: var(--bg-subtle);
+            box-shadow: 0 8px 20px rgba(17, 20, 26, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .btn:hover .btn-prefix,
+        .btn:hover::after {
+            color: var(--ink-primary);
+        }
+
+        .btn-primary {
+            background: var(--ink-primary);
+            color: #ffffff;
+            border-color: var(--ink-primary);
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(17, 20, 26, 0.16);
+        }
+
+        .btn-primary .btn-prefix {
+            color: #ffffff;
+        }
+
+        .btn-primary::after {
+            color: #cbd5e1;
+            content: "[RUN]";
+        }
+
+        .btn-primary:hover {
+            background: #2b313d;
+            color: #ffffff;
+            border-color: #2b313d;
+        }
+
+        .btn-primary:hover .btn-prefix,
+        .btn-primary:hover::after {
+            color: #ffffff;
+        }
+
+        /* Marquee Ticker */
+        .marquee-wrapper {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-line);
+            border-bottom: 1px solid var(--border-line);
+            padding: 12px 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 5;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 24s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-content {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding-right: 24px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--ink-primary);
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        .marquee-content .sep {
+            color: var(--ink-muted);
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 22px 20px;
+            background: var(--bg-subtle);
+            border-top: 1px solid var(--border-line);
+            color: var(--ink-secondary);
+            font-size: 0.82rem;
+        }
+
+        footer span {
+            color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        /* Responsif Mobile */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 14px 5%;
+            }
+            nav a {
+                font-size: 0.76rem;
+                padding: 6px 10px;
+            }
+            .hero {
+                padding: 36px 5% 50px;
+            }
+            .intro-panel {
+                padding: 24px 20px;
+            }
+            .hud-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="gsap-header">
+        <a href="index.html" class="logo">
+            <span class="logo-status"></span>
+            izmi@nadila:~$
+        </a>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="tugas1.html">Tugas 1</a>
+            <a href="tugas2.html">Tugas 2</a>
+            <a href="tugas3.html">Tugas 3</a>
+            <a href="tugas4.html">Tugas 4</a>
+            <a href="tugasakhir.html">Tugas Akhir</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+
+            <!-- Telemetry HUD Bar -->
+            <div class="hud-bar gsap-hero">
+                <div class="hud-tags">
+                    <div class="hud-tag"><strong>LOC:</strong> <span>Banjarbaru, ID</span></div>
+                    <div class="hud-tag"><strong>KAMPUS:</strong> <span>Universitas Lambung Mangkurat</span></div>
+                    <div class="hud-tag"><strong>ROLE:</strong> <span>Mahasiswa</span></div>
+                </div>
+                <div class="sys-online">[●] SYS.STATUS: ONLINE</div>
+            </div>
+
+            <!-- Main Two-Column Grid -->
+            <div class="hero-grid">
+
+                <!-- Left: Identity & Tentang Saya -->
+                <div class="intro-panel gsap-hero">
+                    <div>
+                        <div class="eyebrow">&gt;_ PERKENALKAN SAYA</div>
+                        <h1 class="hero-title">
+                            IZMI AGUSTINA
+                            <span class="highlight">NADILA</span>
+                        </h1>
+                        <div class="role-badge">STATUS // MAHASISWA</div>
+                    </div>
+
+                    <div class="about-box">
+                        <div class="about-label">// TENTANG SAYA</div>
+                        <p>
+                            Saya seorang mahasiswa dari Banjarbaru, Kalimantan Selatan. Di halaman ini Anda bisa mengenal saya lebih dekat. Saya suka jalan-jalan, berolahraga, dan mendengarkan musik.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Retro Terminal Output -->
+                <div class="terminal-window gsap-hero">
+                    <div class="terminal-header">
+                        <div class="term-dots">
+                            <span class="term-dot dot-1"></span>
+                            <span class="term-dot dot-2"></span>
+                            <span class="term-dot dot-3"></span>
+                        </div>
+                        <div class="term-title">bash — izmi@nadila</div>
+                        <div>TTY1</div>
+                    </div>
+
+                    <div class="terminal-body">
+                        <div class="cmd-line">
+                            <span class="prompt">izmi@nadila</span>:<span class="prompt-path">~</span>$ ./profil.sh
+                        </div>
+
+                        <ul class="term-output">
+                            <li><span class="term-key">Nama:</span> Izmi Agustina Nadila</li>
+                            <li><span class="term-key">Status:</span> Mahasiswa, Univ. Lambung Mangkurat</li>
+                            <li><span class="term-key">Asal:</span> Banjarbaru, Kalimantan Selatan</li>
+                            <li><span class="term-key">Hobi:</span> jalan-jalan, olahraga, musik</li>
+                        </ul>
+
+                        <div class="term-done">
+                            &gt; Selesai! Senang berkenalan.
+                        </div>
+
+                        <div class="cmd-line" style="margin-top: 6px;">
+                            <span class="prompt">izmi@nadila</span>:<span class="prompt-path">~</span>$ <span class="cursor"></span>
+                        </div>
+
+                        <div class="terminal-footer-meta">
+                            <span>NODE: ULM-BJB-ID</span>
+                            <span>UTF-8 | TERMINAL v2.6</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Command Navigation Buttons -->
+            <div class="modules-section">
+                <div class="modules-label"><span>$ ls ./direktori_tugas/</span> — Pilih modul untuk diakses:</div>
+                <div class="button-group">
+                    <a href="biodata.html" class="btn btn-primary gsap-btn">
+                        <span><span class="btn-prefix">&gt;_</span>Biodata &amp; Kenalan Dulu</span>
+                    </a>
+                    <a href="tugas1.html" class="btn gsap-btn">
+                        <span><span class="btn-prefix">[01]</span>Tugas 1 (Google Form)</span>
+                    </a>
+                    <a href="tugas2.html" class="btn gsap-btn">
+                        <span><span class="btn-prefix">[02]</span>Tugas 2 (Looker Studio)</span>
+                    </a>
+                    <a href="tugas3.html" class="btn gsap-btn">
+                        <span><span class="btn-prefix">[03]</span>Tugas 3 (Looker Studio)</span>
+                    </a>
+                    <a href="tugas4.html" class="btn gsap-btn">
+                        <span><span class="btn-prefix">[04]</span>Tugas 4 (Web Sistem KUB)</span>
+                    </a>
+                    <a href="tugasakhir.html" class="btn gsap-btn">
+                        <span><span class="btn-prefix">[05]</span>Tugas Akhir</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Industrial Ticker -->
+    <div class="marquee-wrapper">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span>IZMI AGUSTINA NADILA</span> <span class="sep">///</span>
+                <span>MAHASISWA</span> <span class="sep">///</span>
+                <span>UNIVERSITAS LAMBUNG MANGKURAT</span> <span class="sep">///</span>
+                <span>BANJARBARU, KALIMANTAN SELATAN</span> <span class="sep">///</span>
+                <span>JALAN-JALAN · OLAHRAGA · MUSIK</span> <span class="sep">///</span>
+            </div>
+            <div class="marquee-content" aria-hidden="true">
+                <span>IZMI AGUSTINA NADILA</span> <span class="sep">///</span>
+                <span>MAHASISWA</span> <span class="sep">///</span>
+                <span>UNIVERSITAS LAMBUNG MANGKURAT</span> <span class="sep">///</span>
+                <span>BANJARBARU, KALIMANTAN SELATAN</span> <span class="sep">///</span>
+                <span>JALAN-JALAN · OLAHRAGA · MUSIK</span> <span class="sep">///</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="gsap-footer">
+        <p>&copy; 2026 <span>izmi@nadila</span> — Izmi Agustina Nadila | Banjarbaru, Kalimantan Selatan.</p>
+    </footer>
+
+    <!-- GSAP CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script>
+        if (typeof gsap !== "undefined") {
+            const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+            tl.from(".gsap-header", { y: -40, opacity: 0, duration: 0.65 })
+              .from(".gsap-hero", { y: 24, opacity: 0, duration: 0.7, stagger: 0.12 }, "-=0.3")
+              .from(".gsap-btn", { y: 18, opacity: 0, duration: 0.5, stagger: 0.06 }, "-=0.35")
+              .from(".gsap-footer", { opacity: 0, duration: 0.5 }, "-=0.25");
+        }
+    </script>
+</body>
+</html>

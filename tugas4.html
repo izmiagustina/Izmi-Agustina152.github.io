@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>izmi@nadila:~$ | Tugas 4 (Rencana Usaha Kelompok) — Izmi Agustina Nadila</title>
+
+    <!-- Google Fonts: JetBrains Mono, Share Tech Mono & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-canvas: #f2f4f7;
+            --bg-surface: #ffffff;
+            --bg-subtle: #e7ebf0;
+            --bg-terminal: #232730;
+            --ink-primary: #11141a;
+            --ink-secondary: #475467;
+            --ink-muted: #667085;
+            --border-line: #cfd6e0;
+            --border-strong: #11141a;
+            --grid-line: rgba(17, 20, 26, 0.055);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Technical Blueprint Grid Overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header Light Techno-Industrial */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-line);
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 16px;
+        }
+
+        .logo {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.6px;
+        }
+
+        .logo-status {
+            width: 9px;
+            height: 9px;
+            background: var(--ink-primary);
+            display: inline-block;
+            animation: blink 1.4s steps(2, start) infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 7px 13px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            color: var(--ink-primary);
+            border-color: var(--border-line);
+            background: var(--bg-canvas);
+        }
+
+        nav a.active {
+            color: #ffffff;
+            background: var(--ink-primary);
+            border-color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        /* Main Container */
+        main {
+            padding: 46px 6% 72px;
+            max-width: 1220px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* HUD Telemetry Bar */
+        .hud-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 18px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            border-left: 4px solid var(--ink-primary);
+            font-size: 0.78rem;
+            color: var(--ink-secondary);
+            margin-bottom: 32px;
+            box-shadow: 0 4px 14px rgba(17, 20, 26, 0.04);
+        }
+
+        .hud-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .hud-tag strong {
+            color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        .sys-online {
+            color: var(--ink-primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: var(--bg-subtle);
+            padding: 3px 10px;
+            border: 1px solid var(--border-line);
+        }
+
+        .section-header {
+            text-align: left;
+            margin-bottom: 30px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed var(--border-line);
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--ink-muted);
+            margin-bottom: 8px;
+        }
+
+        .section-header h1,
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.85rem, 4vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            color: var(--ink-primary);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .section-header h1 span,
+        .section-header h2 span {
+            color: #475467;
+        }
+
+        .section-header p {
+            color: var(--ink-secondary);
+            font-size: 0.94rem;
+            max-width: 740px;
+        }
+
+        /* PANEL UMUM (GFORM EMBED & LOOKER STUDIO) */
+        .tech-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            padding: 22px;
+            margin-bottom: 48px;
+            position: relative;
+            box-shadow: 0 14px 36px rgba(17, 20, 26, 0.07);
+        }
+
+        .tech-panel::before,
+        .tech-panel::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: var(--ink-primary);
+            border-style: solid;
+        }
+
+        .tech-panel::before {
+            top: -1px;
+            left: -1px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .tech-panel::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .panel-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed var(--border-line);
+            margin-bottom: 18px;
+        }
+
+        .panel-title-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .panel-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-primary);
+            flex-shrink: 0;
+        }
+
+        .panel-title-group h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            text-transform: uppercase;
+        }
+
+        .panel-title-group p {
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
+        }
+
+        .panel-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .status-pill {
+            padding: 6px 12px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: var(--bg-canvas);
+            border: 1px solid var(--ink-primary);
+            color: var(--ink-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-transform: uppercase;
+        }
+
+        .status-pill.pending {
+            border-style: dashed;
+            border-color: var(--ink-muted);
+            color: var(--ink-secondary);
+        }
+
+        .status-pill .dot {
+            width: 7px;
+            height: 7px;
+            background: var(--ink-primary);
+            animation: blink 1.5s steps(2, start) infinite;
+        }
+
+        .status-pill.pending .dot {
+            background: var(--ink-muted);
+            animation: none;
+        }
+
+        /* Frame Box untuk Google Form & Looker Studio */
+        .embed-frame-box {
+            position: relative;
+            width: 100%;
+            min-height: 680px;
+            overflow: hidden;
+            border: 1px solid var(--border-line);
+            background: #ffffff;
+        }
+
+        .embed-frame-box.gform-box {
+            min-height: 760px;
+        }
+
+        .iframe-loader {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: var(--bg-canvas);
+            color: var(--ink-secondary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            z-index: 1;
+            transition: opacity 0.35s ease;
+        }
+
+        .spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid var(--border-line);
+            border-top-color: var(--ink-primary);
+            border-radius: 50%;
+            animation: spin 0.85s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .embed-frame-box iframe {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 720px;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        .embed-frame-box.gform-box iframe {
+            height: 780px;
+        }
+
+        .panel-note {
+            margin-top: 14px;
+            padding: 10px 14px;
+            background: var(--bg-canvas);
+            border: 1px dashed var(--border-line);
+            font-size: 0.8rem;
+            color: var(--ink-secondary);
+        }
+
+        /* Placeholder Looker Studio */
+        .looker-placeholder {
+            min-height: 540px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 24px;
+            background: var(--bg-canvas);
+            gap: 14px;
+        }
+
+        .looker-placeholder-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--bg-surface);
+            border: 1px solid var(--ink-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-primary);
+            margin-bottom: 4px;
+        }
+
+        .looker-placeholder h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            color: var(--ink-primary);
+            text-transform: uppercase;
+        }
+
+        .looker-placeholder p {
+            max-width: 560px;
+            font-size: 0.86rem;
+            color: var(--ink-secondary);
+        }
+
+        .looker-placeholder code {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            color: var(--ink-primary);
+            padding: 4px 10px;
+            font-size: 0.82rem;
+        }
+
+        /* SECTION SAJIAN DATA GOOGLE SHEET */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 4px 12px rgba(17, 20, 26, 0.04);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--ink-primary);
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-primary);
+            flex-shrink: 0;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--ink-muted);
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+
+        .sheet-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            padding: 22px;
+            margin-bottom: 48px;
+            position: relative;
+            box-shadow: 0 14px 36px rgba(17, 20, 26, 0.07);
+        }
+
+        .sheet-panel::before,
+        .sheet-panel::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: var(--ink-primary);
+            border-style: solid;
+        }
+
+        .sheet-panel::before {
+            top: -1px;
+            left: -1px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .sheet-panel::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .panel-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed var(--border-line);
+            margin-bottom: 16px;
+        }
+
+        .tab-group {
+            display: inline-flex;
+            background: var(--bg-canvas);
+            padding: 4px;
+            border: 1px solid var(--border-line);
+            gap: 4px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--ink-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .tab-btn.active {
+            background: var(--ink-primary);
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            color: var(--ink-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            padding: 8px 12px 8px 34px;
+            outline: none;
+            width: 245px;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--ink-primary);
+            background: #ffffff;
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink-muted);
+            pointer-events: none;
+        }
+
+        .mini-btn {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            color: var(--ink-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+        }
+
+        .mini-btn:hover {
+            color: #ffffff;
+            border-color: var(--ink-primary);
+            background: var(--ink-primary);
+        }
+
+        .mini-btn.primary {
+            background: var(--ink-primary);
+            color: #ffffff;
+            border-color: var(--ink-primary);
+        }
+
+        .mini-btn.primary:hover {
+            background: #2b313d;
+            border-color: #2b313d;
+        }
+
+        .sync-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            border-left: 3px solid var(--ink-primary);
+            font-size: 0.8rem;
+            color: var(--ink-secondary);
+            margin-bottom: 18px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--ink-primary);
+            flex-shrink: 0;
+        }
+
+        .status-dot.local {
+            background: var(--ink-secondary);
+        }
+
+        /* Tabel Data */
+        .table-wrap {
+            overflow-x: auto;
+            max-height: 580px;
+            border: 1px solid var(--border-line);
+            background: var(--bg-surface);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--bg-terminal);
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: left;
+            padding: 13px 14px;
+            border-bottom: 2px solid var(--ink-primary);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 175px;
+            vertical-align: top;
+            line-height: 1.45;
+        }
+
+        thead th:first-child {
+            min-width: 60px;
+            text-align: center;
+        }
+
+        thead th.col-short {
+            min-width: 145px;
+        }
+
+        tbody td {
+            padding: 12px 14px;
+            font-size: 0.82rem;
+            color: var(--ink-secondary);
+            border-bottom: 1px solid var(--border-line);
+            border-right: 1px solid #eef1f5;
+            vertical-align: top;
+            max-width: 340px;
+            white-space: normal;
+            word-break: break-word;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody td:first-child {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-subtle);
+        }
+
+        .badge-no {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            color: var(--ink-primary);
+            font-weight: 700;
+            font-size: 0.78rem;
+        }
+
+        /* Embed Sheet View */
+        .sheet-embed-wrap {
+            display: none;
+            overflow: hidden;
+            border: 1px solid var(--border-line);
+            background: var(--bg-canvas);
+            min-height: 600px;
+        }
+
+        .sheet-embed-wrap.active {
+            display: block;
+        }
+
+        .table-view.hidden {
+            display: none;
+        }
+
+        .sheet-embed-wrap iframe {
+            width: 100%;
+            height: 640px;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        /* Navigasi Bawah */
+        .bottom-actions {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 24px;
+            background: var(--bg-surface);
+            color: var(--ink-primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.86rem;
+            border: 1px solid var(--border-line);
+            transition: all 0.22s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            border-color: var(--ink-primary);
+            background: var(--bg-subtle);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--ink-primary);
+            color: #ffffff;
+            border-color: var(--ink-primary);
+            box-shadow: 0 8px 20px rgba(17, 20, 26, 0.16);
+        }
+
+        .btn-primary:hover {
+            background: #2b313d;
+            color: #ffffff;
+            border-color: #2b313d;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 22px 20px;
+            background: var(--bg-subtle);
+            border-top: 1px solid var(--border-line);
+            color: var(--ink-secondary);
+            font-size: 0.82rem;
+        }
+
+        footer span {
+            color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        /* Responsif Mobile */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 14px 5%;
+            }
+            nav a {
+                font-size: 0.76rem;
+                padding: 6px 10px;
+            }
+            main {
+                padding: 30px 4% 52px;
+            }
+            .hud-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .tech-panel,
+            .sheet-panel {
+                padding: 14px;
+            }
+            .embed-frame-box,
+            .embed-frame-box.gform-box {
+                min-height: 540px;
+            }
+            .embed-frame-box iframe,
+            .embed-frame-box.gform-box iframe {
+                height: 580px;
+            }
+            .search-box,
+            .search-box input {
+                width: 100%;
+            }
+            .toolbar-right {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="gsap-header">
+        <a href="index.html" class="logo">
+            <span class="logo-status"></span>
+            izmi@nadila:~$
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="tugas1.html">Tugas 1</a>
+            <a href="tugas2.html">Tugas 2</a>
+            <a href="tugas3.html">Tugas 3</a>
+            <a href="tugas4.html" class="active">Tugas 4</a>
+            <a href="tugasakhir.html">Tugas Akhir</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Telemetry HUD Bar -->
+        <div class="hud-bar gsap-title">
+            <div class="hud-tags">
+                <div class="hud-tag"><strong>MODULE:</strong> <span>./tugas4.sh</span></div>
+                <div class="hud-tag"><strong>TASK:</strong> <span>Rencana Usaha Kelompok</span></div>
+                <div class="hud-tag"><strong>AUTHOR:</strong> <span>Izmi Agustina Nadila</span></div>
+            </div>
+            <div class="sys-online">[●] BUSINESS.PLAN.READY</div>
+        </div>
+
+        <div class="section-header gsap-title">
+            <div class="section-tag">&gt;_ TUGAS 4 // RENCANA USAHA KELOMPOK</div>
+            <h1>GOOGLE FORM, SPREADSHEET &amp; <span>LOOKER STUDIO</span></h1>
+            <p>Formulir pendataan rencana usaha kelompok langsung di dalam website, tampilan langsung Google Spreadsheet, serta visualisasi data Looker Studio.</p>
+        </div>
+
+        <!-- ==================== 1. GOOGLE FORM RENCANA USAHA KELOMPOK (EMBED DI WEBSITE) ==================== -->
+        <section class="tech-panel gsap-gform">
+            <div class="panel-header-bar">
+                <div class="panel-title-group">
+                    <div class="panel-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <div>
+                        <h2>Formulir Rencana Usaha Kelompok (Google Form)</h2>
+                        <p>Isi data rencana usaha kelompok secara langsung melalui formulir yang tertanam di bawah ini.</p>
+                    </div>
+                </div>
+
+                <div class="panel-header-actions">
+                    <span class="status-pill"><span class="dot"></span> Terhubung • Google Form</span>
+                    <button type="button" class="mini-btn" onclick="reloadGform()">↻ Muat Ulang</button>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSffqQnqZumZGmufI-KYNb3z5BpMrz671ZpJtoRmGy2Ob6cpDA/viewform?usp=header"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="mini-btn primary">
+                        Buka di Tab Baru ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="embed-frame-box gform-box">
+                <div id="gformLoader" class="iframe-loader">
+                    <div class="spinner"></div>
+                    <span>Memuat Google Form Rencana Usaha Kelompok…</span>
+                </div>
+
+                <iframe
+                    id="gformIframe"
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSffqQnqZumZGmufI-KYNb3z5BpMrz671ZpJtoRmGy2Ob6cpDA/viewform?embedded=true"
+                    onload="hideLoader('gformLoader')"
+                    title="Google Form Rencana Usaha Kelompok - Tugas 4">
+                    Memuat…
+                </iframe>
+            </div>
+
+            <div class="panel-note">
+                <span>[INFO] Jawaban yang Anda kirim melalui formulir di atas akan otomatis masuk ke rekapitulasi Google Spreadsheet di bagian bawah halaman ini.</span>
+            </div>
+        </section>
+
+        <!-- ==================== 2. TAMPILAN LANGSUNG GOOGLE SPREADSHEET ==================== -->
+        <section id="data-sheet" class="gsap-sheet">
+            <div class="section-header" style="margin-bottom: 24px;">
+                <span class="section-tag">&gt;_ REKAPITULASI DATA RENCANA USAHA</span>
+                <h2>TAMPILAN LANGSUNG <span>GOOGLE SPREADSHEET</span></h2>
+                <p>Data isian formulir rencana usaha kelompok yang ditampilkan langsung dari Google Spreadsheet (sinkronisasi live).</p>
+            </div>
+
+            <!-- KARTU STATISTIK -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-label">Total Data Masuk</span>
+                        <span id="statTotal" class="stat-value">Live Sheet</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-label">Jumlah Kolom Data</span>
+                        <span id="statKolom" class="stat-value">Auto Sync</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-label">Input Terakhir</span>
+                        <span id="statLastInput" class="stat-value">Terbaru</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-label">Status Koneksi</span>
+                        <span id="statStatus" class="stat-value">PUBLIK</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL EMBED SPREADSHEET LANGSUNG & TABEL -->
+            <div class="sheet-panel">
+                <div class="panel-toolbar">
+                    <div class="tab-group">
+                        <button id="tabEmbedBtn" type="button" class="tab-btn active" onclick="switchView('embed', this)">[01] Tampilan Google Sheet</button>
+                        <button id="tabTableBtn" type="button" class="tab-btn" onclick="switchView('table', this)">[02] Tabel Ringkas</button>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <div class="search-box" id="searchBoxWrap" style="display:none;">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="searchInput" placeholder="Cari data rencana usaha..." oninput="filterTable()">
+                        </div>
+                        <button type="button" class="mini-btn" onclick="refreshSheetAll()">↻ Segarkan Sheet</button>
+                        <a id="openSheetBtn"
+                           href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTdbZVnHA98fftxBkuCXvy421FKMPSiBa1BxSnr0Nx0yqz754LQIfkLNzOjnhEy3-raViMzy8fxGyAW/pubhtml"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="mini-btn primary">
+                            Buka Sheet (Tab Baru) ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sync-banner">
+                    <span id="syncDot" class="status-dot"></span>
+                    <span id="syncText">Menampilkan Google Spreadsheet Rencana Usaha Kelompok secara langsung.</span>
+                </div>
+
+                <!-- VIEW 1 (DEFAULT): EMBED GOOGLE SPREADSHEET LANGSUNG -->
+                <div id="embedView" class="sheet-embed-wrap active">
+                    <iframe id="sheetIframe"
+                            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTdbZVnHA98fftxBkuCXvy421FKMPSiBa1BxSnr0Nx0yqz754LQIfkLNzOjnhEy3-raViMzy8fxGyAW/pubhtml?widget=true&headers=false"
+                            title="Embed Google Spreadsheet Rencana Usaha Kelompok Tugas 4">
+                    </iframe>
+                </div>
+
+                <!-- VIEW 2: TABEL INTERAKTIF CSV -->
+                <div id="tableView" class="table-view hidden">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr id="tableHeadRow"></tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <tr>
+                                    <td style="text-align:center; padding:32px; color:#667085;">Memuat data tabel dari Google Spreadsheet…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. VISUALISASI DATA LOOKER STUDIO ==================== -->
+        <section class="tech-panel gsap-looker" style="margin-bottom: 0;">
+            <div class="panel-header-bar">
+                <div class="panel-title-group">
+                    <div class="panel-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                    <div>
+                        <h2>Visualisasi Data Looker Studio</h2>
+                        <p>Dashboard interaktif analisis data rencana usaha kelompok.</p>
+                    </div>
+                </div>
+
+                <div class="panel-header-actions">
+                    <span id="lookerStatusPill" class="status-pill"><span class="dot"></span> Terhubung • Looker Studio</span>
+                    <button id="lookerReloadBtn" type="button" class="mini-btn" onclick="reloadLooker()">↻ Muat Ulang</button>
+                    <a id="lookerFullscreenBtn"
+                       href="https://lookerstudio.google.com/reporting/b0f6008a-6fc4-4466-9499-7fdbe0333a65/page/page_12345"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="mini-btn primary">
+                        Buka Fullscreen ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="embed-frame-box">
+                <div id="lookerPlaceholder" class="looker-placeholder" style="display:none;">
+                    <div class="looker-placeholder-icon">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                    <h3>Area Visualisasi Looker Studio Siap Digunakan</h3>
+                    <p>Tempelkan link laporan Looker Studio Anda pada variabel <code>LOOKER_STUDIO_URL</code> di dalam file <code>tugas4.html</code>.</p>
+                </div>
+
+                <div id="lookerLoader" class="iframe-loader">
+                    <div class="spinner"></div>
+                    <span>Memuat Dashboard Looker Studio…</span>
+                </div>
+
+                <iframe
+                    id="lookerIframe"
+                    src="https://lookerstudio.google.com/embed/reporting/b0f6008a-6fc4-4466-9499-7fdbe0333a65/page/page_12345"
+                    allowfullscreen
+                    sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                    onload="hideLoader('lookerLoader')"
+                    title="Visualisasi Data Looker Studio Tugas 4 - Rencana Usaha Kelompok">
+                </iframe>
+            </div>
+
+            <div class="panel-note">
+                <span>[INFO] Jika grafik belum tampil di kotak di atas, pastikan di Looker Studio menu <strong>File → Sematkan laporan (Embed report)</strong> sudah diaktifkan &amp; akses berbagi disetel ke publik.</span>
+            </div>
+        </section>
+
+        <div class="bottom-actions">
+            <a href="tugas3.html" class="btn">← Kembali ke Tugas 3</a>
+            <a href="index.html" class="btn">Home</a>
+            <a href="tugasakhir.html" class="btn btn-primary">Lanjut ke Tugas Akhir →</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <span>izmi@nadila</span> — Izmi Agustina Nadila | Banjarbaru, Kalimantan Selatan.</p>
+    </footer>
+
+    <!-- GSAP CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script>
+        // =========================================================================
+        // 1. LINK GOOGLE FORM (RENCANA USAHA KELOMPOK):
+        // =========================================================================
+        const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSffqQnqZumZGmufI-KYNb3z5BpMrz671ZpJtoRmGy2Ob6cpDA/viewform?usp=header";
+
+        // =========================================================================
+        // 2. LINK GOOGLE SPREADSHEET (RENCANA USAHA KELOMPOK):
+        // =========================================================================
+        const GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTdbZVnHA98fftxBkuCXvy421FKMPSiBa1BxSnr0Nx0yqz754LQIfkLNzOjnhEy3-raViMzy8fxGyAW/pubhtml";
+
+        // =========================================================================
+        // 3. LINK LOOKER STUDIO TUGAS 4 (RENCANA USAHA KELOMPOK):
+        // =========================================================================
+        const LOOKER_STUDIO_URL = "https://lookerstudio.google.com/reporting/b0f6008a-6fc4-4466-9499-7fdbe0333a65/page/page_12345";
+
+        function hideLoader(loaderId) {
+            const loader = document.getElementById(loaderId);
+            if (loader) {
+                loader.style.opacity = "0";
+                setTimeout(() => { loader.style.display = "none"; }, 350);
+            }
+        }
+
+        function reloadGform() {
+            const loader = document.getElementById("gformLoader");
+            const iframe = document.getElementById("gformIframe");
+            if (loader) {
+                loader.style.display = "flex";
+                loader.style.opacity = "1";
+            }
+            if (iframe) {
+                iframe.src = iframe.src;
+            }
+        }
+
+        function reloadLooker() {
+            const loader = document.getElementById("lookerLoader");
+            const iframe = document.getElementById("lookerIframe");
+            if (loader) {
+                loader.style.display = "flex";
+                loader.style.opacity = "1";
+            }
+            if (iframe) {
+                iframe.src = iframe.src;
+            }
+        }
+
+        function initLookerStudio() {
+            const rawUrl = (LOOKER_STUDIO_URL || "").trim().replace("google.com:/", "google.com/");
+            if (!rawUrl) return;
+
+            const embedUrl = rawUrl.replace(
+                /https?:\/\/(datastudio|lookerstudio)\.google\.com\/(embed\/)?reporting\//i,
+                "https://lookerstudio.google.com/embed/reporting/"
+            );
+            const fullUrl = embedUrl.replace("/embed/reporting/", "/reporting/");
+
+            document.getElementById("lookerPlaceholder").style.display = "none";
+            document.getElementById("lookerLoader").style.display = "flex";
+            const iframe = document.getElementById("lookerIframe");
+            iframe.src = embedUrl;
+            iframe.style.display = "block";
+
+            const pill = document.getElementById("lookerStatusPill");
+            pill.classList.remove("pending");
+            pill.innerHTML = `<span class="dot"></span> Terhubung • Looker Studio`;
+
+            document.getElementById("lookerReloadBtn").style.display = "inline-flex";
+            const fsBtn = document.getElementById("lookerFullscreenBtn");
+            fsBtn.href = fullUrl;
+            fsBtn.style.display = "inline-flex";
+        }
+
+        function parseSheetUrls(url) {
+            if (!url || !url.trim()) return null;
+            const cleanUrl = url.trim();
+
+            const pubMatch = cleanUrl.match(/\/spreadsheets\/d\/e\/([^/]+)/);
+            if (pubMatch) {
+                const pubId = pubMatch[1];
+                return {
+                    csvUrl: `https://docs.google.com/spreadsheets/d/e/${pubId}/pub?output=csv`,
+                    embedUrl: `https://docs.google.com/spreadsheets/d/e/${pubId}/pubhtml?widget=true&headers=false`,
+                    openUrl: cleanUrl
+                };
+            }
+
+            const idMatch = cleanUrl.match(/\/spreadsheets\/d\/([^/]+)/);
+            if (idMatch) {
+                const sheetId = idMatch[1];
+                return {
+                    csvUrl: `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv`,
+                    embedUrl: `https://docs.google.com/spreadsheets/d/${sheetId}/preview`,
+                    openUrl: cleanUrl
+                };
+            }
+            return null;
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let currentRow = [];
+            let currentVal = "";
+            let inQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const nextChar = text[i + 1];
+
+                if (inQuotes) {
+                    if (char === '"' && nextChar === '"') {
+                        currentVal += '"';
+                        i++;
+                    } else if (char === '"') {
+                        inQuotes = false;
+                    } else {
+                        currentVal += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ",") {
+                        currentRow.push(currentVal.trim());
+                        currentVal = "";
+                    } else if (char === "\r" && nextChar === "\n") {
+                        currentRow.push(currentVal.trim());
+                        if (currentRow.some(c => c !== "")) rows.push(currentRow);
+                        currentRow = [];
+                        currentVal = "";
+                        i++;
+                    } else if (char === "\n" || char === "\r") {
+                        currentRow.push(currentVal.trim());
+                        if (currentRow.some(c => c !== "")) rows.push(currentRow);
+                        currentRow = [];
+                        currentVal = "";
+                    } else {
+                        currentVal += char;
+                    }
+                }
+            }
+            if (currentVal !== "" || currentRow.length > 0) {
+                currentRow.push(currentVal.trim());
+                if (currentRow.some(c => c !== "")) rows.push(currentRow);
+            }
+            return rows;
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        let allHeaders = [];
+        let allRows = [];
+
+        function renderTable(rowsToRender) {
+            const headRow = document.getElementById("tableHeadRow");
+            const tbody = document.getElementById("tableBody");
+
+            headRow.innerHTML = `<th>No</th>` + allHeaders.map((h, i) => {
+                const shortCls = i < 2 ? 'class="col-short"' : "";
+                return `<th ${shortCls} title="${escapeHTML(h)}">${escapeHTML(h)}</th>`;
+            }).join("");
+
+            if (rowsToRender.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${allHeaders.length + 1}" style="text-align:center; padding:32px; color:#667085;">Belum ada data atau data tidak ditemukan.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rowsToRender.map((row, rIdx) => {
+                const cells = allHeaders.map((_, cIdx) => {
+                    const val = (row[cIdx] || "-").trim();
+                    if (cIdx === 1) return `<td><strong style="color:#11141a;">${escapeHTML(val)}</strong></td>`;
+                    return `<td>${escapeHTML(val)}</td>`;
+                }).join("");
+                return `<tr><td><span class="badge-no">${rIdx + 1}</span></td>${cells}</tr>`;
+            }).join("");
+        }
+
+        function updateStats(rows) {
+            document.getElementById("statTotal").textContent = `${rows.length} Baris`;
+            document.getElementById("statKolom").textContent = `${allHeaders.length} Kolom`;
+
+            if (rows.length > 0 && rows[rows.length - 1][0]) {
+                const lastTs = rows[rows.length - 1][0].split(" ")[0];
+                document.getElementById("statLastInput").textContent = lastTs;
+            } else {
+                document.getElementById("statLastInput").textContent = "Belum ada";
+            }
+            document.getElementById("statStatus").textContent = "LIVE SYNC";
+        }
+
+        function filterTable() {
+            const q = document.getElementById("searchInput").value.toLowerCase().trim();
+            if (!q) {
+                renderTable(allRows);
+                return;
+            }
+            const filtered = allRows.filter(row => row.some(cell => cell.toLowerCase().includes(q)));
+            renderTable(filtered);
+        }
+
+        function applyCSV(csvText) {
+            const parsed = parseCSV(csvText);
+            if (parsed.length === 0) return;
+            allHeaders = parsed[0];
+            allRows = parsed.slice(1);
+            updateStats(allRows);
+            filterTable();
+        }
+
+        async function loadSheetData() {
+            const urls = parseSheetUrls(GOOGLE_SHEET_URL);
+            const dot = document.getElementById("syncDot");
+            const syncText = document.getElementById("syncText");
+            const openBtn = document.getElementById("openSheetBtn");
+            const iframe = document.getElementById("sheetIframe");
+            const tbody = document.getElementById("tableBody");
+
+            if (!urls) return;
+
+            openBtn.href = urls.openUrl;
+            iframe.src = urls.embedUrl;
+
+            try {
+                const res = await fetch(urls.csvUrl);
+                if (!res.ok) throw new Error("Gagal mengambil CSV");
+                const text = await res.text();
+                if (!text || text.trim().startsWith("<!DOCTYPE")) throw new Error("Spreadsheet belum publik");
+
+                dot.className = "status-dot";
+                syncText.textContent = "Terhubung Live dengan Google Spreadsheet Rencana Usaha Kelompok.";
+                applyCSV(text);
+            } catch (err) {
+                dot.className = "status-dot";
+                syncText.textContent = "Menampilkan Google Spreadsheet Rencana Usaha Kelompok secara langsung (mode embed).";
+                tbody.innerHTML = `<tr><td style="text-align:center; padding:32px; color:#667085;">Tabel CSV tidak dapat dimuat pada mode lokal. Gunakan tab <strong>[01] Tampilan Google Sheet</strong> atau tombol <strong>Buka Sheet (Tab Baru) ↗</strong>.</td></tr>`;
+            }
+        }
+
+        function refreshSheetAll() {
+            const iframe = document.getElementById("sheetIframe");
+            if (iframe) {
+                iframe.src = iframe.src;
+            }
+            loadSheetData();
+        }
+
+        function switchView(mode, btn) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+
+            const tableView = document.getElementById("tableView");
+            const embedView = document.getElementById("embedView");
+            const searchWrap = document.getElementById("searchBoxWrap");
+
+            if (mode === "embed") {
+                tableView.classList.add("hidden");
+                embedView.classList.add("active");
+                searchWrap.style.display = "none";
+            } else {
+                tableView.classList.remove("hidden");
+                embedView.classList.remove("active");
+                searchWrap.style.display = "block";
+            }
+        }
+
+        initLookerStudio();
+        loadSheetData();
+
+        if (typeof gsap !== "undefined") {
+            const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+            tl.from(".gsap-header", { y: -40, opacity: 0, duration: 0.65 })
+              .from(".gsap-title", { y: 20, opacity: 0, duration: 0.65, stagger: 0.08 }, "-=0.35")
+              .from(".gsap-gform", { y: 22, opacity: 0, duration: 0.65 }, "-=0.35")
+              .from(".gsap-sheet", { y: 22, opacity: 0, duration: 0.65 }, "-=0.35")
+              .from(".gsap-looker", { y: 22, opacity: 0, duration: 0.65 }, "-=0.35");
+        }
+    </script>
+</body>
+</html>

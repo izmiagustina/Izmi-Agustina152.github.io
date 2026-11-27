@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>izmi@nadila:~$ | Tugas 2 (Looker Studio) — Izmi Agustina Nadila</title>
+
+    <!-- Google Fonts: JetBrains Mono, Share Tech Mono & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-canvas: #f2f4f7;
+            --bg-surface: #ffffff;
+            --bg-subtle: #e7ebf0;
+            --bg-terminal: #232730;
+            --ink-primary: #11141a;
+            --ink-secondary: #475467;
+            --ink-muted: #667085;
+            --border-line: #cfd6e0;
+            --border-strong: #11141a;
+            --grid-line: rgba(17, 20, 26, 0.055);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Technical Blueprint Grid Overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header Light Techno-Industrial */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-line);
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 16px;
+        }
+
+        .logo {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.6px;
+        }
+
+        .logo-status {
+            width: 9px;
+            height: 9px;
+            background: var(--ink-primary);
+            display: inline-block;
+            animation: blink 1.4s steps(2, start) infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 7px 13px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            color: var(--ink-primary);
+            border-color: var(--border-line);
+            background: var(--bg-canvas);
+        }
+
+        nav a.active {
+            color: #ffffff;
+            background: var(--ink-primary);
+            border-color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        /* Main Section */
+        main {
+            padding: 46px 6% 72px;
+            max-width: 1180px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* HUD Telemetry Bar */
+        .hud-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 18px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            border-left: 4px solid var(--ink-primary);
+            font-size: 0.78rem;
+            color: var(--ink-secondary);
+            margin-bottom: 32px;
+            box-shadow: 0 4px 14px rgba(17, 20, 26, 0.04);
+        }
+
+        .hud-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .hud-tag strong {
+            color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        .sys-online {
+            color: var(--ink-primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: var(--bg-subtle);
+            padding: 3px 10px;
+            border: 1px solid var(--border-line);
+        }
+
+        .section-header {
+            text-align: left;
+            margin-bottom: 30px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed var(--border-line);
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--ink-muted);
+            margin-bottom: 8px;
+        }
+
+        .section-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            color: var(--ink-primary);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .section-header h1 span {
+            color: #475467;
+        }
+
+        .section-header p {
+            color: var(--ink-secondary);
+            font-size: 0.94rem;
+            max-width: 700px;
+        }
+
+        /* Container Techno-Industrial untuk Looker Studio */
+        .report-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            padding: 22px;
+            position: relative;
+            box-shadow: 0 14px 36px rgba(17, 20, 26, 0.07);
+        }
+
+        .report-card::before,
+        .report-card::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: var(--ink-primary);
+            border-style: solid;
+        }
+
+        .report-card::before {
+            top: -1px;
+            left: -1px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .report-card::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .report-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 4px 4px 16px;
+            border-bottom: 1px dashed var(--border-line);
+            margin-bottom: 18px;
+        }
+
+        .report-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background: var(--ink-primary);
+            display: inline-block;
+            animation: pulse 1.6s steps(2, start) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mini-btn {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            color: var(--ink-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 7px 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+        }
+
+        .mini-btn:hover {
+            color: #ffffff;
+            border-color: var(--ink-primary);
+            background: var(--ink-primary);
+        }
+
+        /* Wrapper Iframe Looker Studio */
+        .iframe-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid var(--border-line);
+            min-height: 700px;
+        }
+
+        .iframe-loader {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: var(--bg-canvas);
+            color: var(--ink-secondary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            z-index: 1;
+            transition: opacity 0.35s ease;
+        }
+
+        .spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid var(--border-line);
+            border-top-color: var(--ink-primary);
+            border-radius: 50%;
+            animation: spin 0.85s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .iframe-wrapper iframe {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 740px;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        /* Navigasi Bawah */
+        .bottom-actions {
+            margin-top: 38px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 24px;
+            background: var(--bg-surface);
+            color: var(--ink-primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.86rem;
+            border: 1px solid var(--border-line);
+            transition: all 0.22s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            border-color: var(--ink-primary);
+            background: var(--bg-subtle);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--ink-primary);
+            color: #ffffff;
+            border-color: var(--ink-primary);
+            box-shadow: 0 8px 20px rgba(17, 20, 26, 0.16);
+        }
+
+        .btn-primary:hover {
+            background: #2b313d;
+            color: #ffffff;
+            border-color: #2b313d;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 22px 20px;
+            background: var(--bg-subtle);
+            border-top: 1px solid var(--border-line);
+            color: var(--ink-secondary);
+            font-size: 0.82rem;
+        }
+
+        footer span {
+            color: var(--ink-primary);
+            font-weight: 700;
+        }
+
+        /* Responsif Mobile */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 14px 5%;
+            }
+            nav a {
+                font-size: 0.76rem;
+                padding: 6px 10px;
+            }
+            main {
+                padding: 30px 4% 52px;
+            }
+            .hud-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .report-card {
+                padding: 14px;
+            }
+            .iframe-wrapper {
+                min-height: 540px;
+            }
+            .iframe-wrapper iframe {
+                height: 580px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="gsap-header">
+        <a href="index.html" class="logo">
+            <span class="logo-status"></span>
+            izmi@nadila:~$
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="tugas1.html">Tugas 1</a>
+            <a href="tugas2.html" class="active">Tugas 2</a>
+            <a href="tugas3.html">Tugas 3</a>
+            <a href="tugas4.html">Tugas 4</a>
+            <a href="tugasakhir.html">Tugas Akhir</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Telemetry HUD Bar -->
+        <div class="hud-bar gsap-title">
+            <div class="hud-tags">
+                <div class="hud-tag"><strong>MODULE:</strong> <span>./tugas2.sh</span></div>
+                <div class="hud-tag"><strong>TASK:</strong> <span>Looker Studio Visualization</span></div>
+                <div class="hud-tag"><strong>AUTHOR:</strong> <span>Izmi Agustina Nadila</span></div>
+            </div>
+            <div class="sys-online">[●] DATA.VISUALIZATION</div>
+        </div>
+
+        <div class="section-header gsap-title">
+            <div class="section-tag">&gt;_ TUGAS 2 // VISUALISASI DATA</div>
+            <h1>DASHBOARD <span>LOOKER STUDIO</span></h1>
+            <p>Tampilan visualisasi dan analisis data interaktif dari Looker Studio secara langsung di dalam halaman.</p>
+        </div>
+
+        <section class="report-card gsap-report">
+            <div class="report-toolbar">
+                <div class="report-status">
+                    <span class="status-dot"></span>
+                    <span>[ACTIVE] Visualisasi Data Interaktif</span>
+                </div>
+                <div class="toolbar-actions">
+                    <button type="button" class="mini-btn" onclick="reloadDashboard()">
+                        ↻ Muat Ulang Dashboard
+                    </button>
+                    <a href="https://datastudio.google.com/reporting/07772d1b-55e2-47ff-a0e0-3845071ce4b6"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="mini-btn">
+                        ↗ Buka Layar Penuh
+                    </a>
+                </div>
+            </div>
+
+            <div class="iframe-wrapper">
+                <div id="iframeLoader" class="iframe-loader">
+                    <div class="spinner"></div>
+                    <span>Memuat Visualisasi Looker Studio…</span>
+                </div>
+
+                <!-- Looker Studio Embed Langsung -->
+                <iframe
+                    id="lookerFrame"
+                    src="https://datastudio.google.com/embed/reporting/07772d1b-55e2-47ff-a0e0-3845071ce4b6/page/page_12345"
+                    title="Dashboard Looker Studio Tugas 2 - Izmi Agustina Nadila"
+                    frameborder="0"
+                    style="border:0"
+                    allowfullscreen
+                    sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                    onload="hideLoader()">
+                </iframe>
+            </div>
+        </section>
+
+        <div class="bottom-actions">
+            <a href="tugas1.html" class="btn">← Kembali ke Tugas 1</a>
+            <a href="index.html" class="btn">Home</a>
+            <a href="tugas3.html" class="btn btn-primary">Lanjut ke Tugas 3 →</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <span>izmi@nadila</span> — Izmi Agustina Nadila | Banjarbaru, Kalimantan Selatan.</p>
+    </footer>
+
+    <!-- GSAP CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script>
+        function hideLoader() {
+            const loader = document.getElementById("iframeLoader");
+            if (loader) {
+                loader.style.opacity = "0";
+                setTimeout(() => {
+                    loader.style.display = "none";
+                }, 350);
+            }
+        }
+
+        function reloadDashboard() {
+            const loader = document.getElementById("iframeLoader");
+            const frame = document.getElementById("lookerFrame");
+            if (loader) {
+                loader.style.display = "flex";
+                loader.style.opacity = "1";
+            }
+            if (frame) {
+                frame.src = frame.src;
+            }
+        }
+
+        if (typeof gsap !== "undefined") {
+            const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+            tl.from(".gsap-header", { y: -40, opacity: 0, duration: 0.65 })
+              .from(".gsap-title", { y: 20, opacity: 0, duration: 0.65, stagger: 0.08 }, "-=0.35")
+              .from(".gsap-report", { y: 24, opacity: 0, duration: 0.7 }, "-=0.4");
+        }
+    </script>
+</body>
+</html>

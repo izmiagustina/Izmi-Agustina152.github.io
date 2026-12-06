@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>izmi@nadila:~$ | Tugas 2 (Looker Studio) — Izmi Agustina Nadila</title>
+    <title>izmi@nadila:~$ | Tugas 2 (Spreadsheet & Looker Studio) — Izmi Agustina Nadila</title>
 
     <!-- Google Fonts: JetBrains Mono, Share Tech Mono & Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -212,10 +212,10 @@
         .section-header p {
             color: var(--ink-secondary);
             font-size: 0.94rem;
-            max-width: 700px;
+            max-width: 720px;
         }
 
-        /* Container Techno-Industrial untuk Looker Studio */
+        /* Container Techno-Industrial */
         .report-card {
             background: var(--bg-surface);
             border: 1px solid var(--border-line);
@@ -311,14 +311,14 @@
             background: var(--ink-primary);
         }
 
-        /* Wrapper Iframe Looker Studio */
+        /* Wrapper Iframe */
         .iframe-wrapper {
             position: relative;
             width: 100%;
             overflow: hidden;
             background: #ffffff;
             border: 1px solid var(--border-line);
-            min-height: 700px;
+            min-height: 620px;
         }
 
         .iframe-loader {
@@ -468,23 +468,50 @@
         <div class="hud-bar gsap-title">
             <div class="hud-tags">
                 <div class="hud-tag"><strong>MODULE:</strong> <span>./tugas2.sh</span></div>
-                <div class="hud-tag"><strong>TASK:</strong> <span>Looker Studio Visualization</span></div>
+                <div class="hud-tag"><strong>TASK:</strong> <span>Spreadsheet &amp; Looker Studio</span></div>
                 <div class="hud-tag"><strong>AUTHOR:</strong> <span>Izmi Agustina Nadila</span></div>
             </div>
             <div class="sys-online">[●] DATA.VISUALIZATION</div>
         </div>
 
         <div class="section-header gsap-title">
-            <div class="section-tag">&gt;_ TUGAS 2 // VISUALISASI DATA</div>
-            <h1>DASHBOARD <span>LOOKER STUDIO</span></h1>
-            <p>Tampilan visualisasi dan analisis data interaktif dari Looker Studio secara langsung di dalam halaman.</p>
+            <div class="section-tag">&gt;_ TUGAS 2 // DATA &amp; VISUALISASI</div>
+            <h1>DATA SPREADSHEET &amp; <span>LOOKER STUDIO</span></h1>
+            <p>Tampilan tabel data Google Sheets serta visualisasi dan analisis data interaktif dari Looker Studio secara langsung di dalam halaman.</p>
         </div>
 
+        <!-- 1. DATA SPREADSHEET GOOGLE SHEETS (DI ATAS) -->
         <section class="report-card gsap-report">
             <div class="report-toolbar">
                 <div class="report-status">
                     <span class="status-dot"></span>
-                    <span>[ACTIVE] Visualisasi Data Interaktif</span>
+                    <span>[ACTIVE] Data Spreadsheet — Google Sheets</span>
+                </div>
+                <div class="toolbar-actions">
+                    <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSWK2PJ7lhbZuJhePk1A4-K6haqZeZwHSYNnIEhOfvMvRbQnUxwSHU3QjFHVCDah6IhzEphpBgriDp5/pubhtml?widget=true&amp;headers=false"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="mini-btn">
+                        ↗ Buka Spreadsheet
+                    </a>
+                </div>
+            </div>
+
+            <div class="iframe-wrapper" style="min-height: 620px;">
+                <iframe
+                    src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSWK2PJ7lhbZuJhePk1A4-K6haqZeZwHSYNnIEhOfvMvRbQnUxwSHU3QjFHVCDah6IhzEphpBgriDp5/pubhtml?widget=true&amp;headers=false"
+                    title="Data Spreadsheet Tugas 2 - Izmi Agustina Nadila"
+                    style="height: 620px;">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- 2. DASHBOARD LOOKER STUDIO (DI BAWAH) -->
+        <section class="report-card gsap-report" style="margin-top: 32px;">
+            <div class="report-toolbar">
+                <div class="report-status">
+                    <span class="status-dot"></span>
+                    <span>[ACTIVE] Visualisasi Data Interaktif — Looker Studio</span>
                 </div>
                 <div class="toolbar-actions">
                     <button type="button" class="mini-btn" onclick="reloadDashboard()">
@@ -499,7 +526,7 @@
                 </div>
             </div>
 
-            <div class="iframe-wrapper">
+            <div class="iframe-wrapper" style="min-height: 700px;">
                 <div id="iframeLoader" class="iframe-loader">
                     <div class="spinner"></div>
                     <span>Memuat Visualisasi Looker Studio…</span>
@@ -559,7 +586,7 @@
             const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
             tl.from(".gsap-header", { y: -40, opacity: 0, duration: 0.65 })
               .from(".gsap-title", { y: 20, opacity: 0, duration: 0.65, stagger: 0.08 }, "-=0.35")
-              .from(".gsap-report", { y: 24, opacity: 0, duration: 0.7 }, "-=0.4");
+              .from(".gsap-report", { y: 24, opacity: 0, duration: 0.7, stagger: 0.12 }, "-=0.4");
         }
     </script>
 </body>
